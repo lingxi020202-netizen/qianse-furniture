@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>数据展示预览 - 千色家私</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f6f7f9;
+            color: #1f2328;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        .page-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 800;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .summary-item,
+        .data-panel {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .summary-item {
+            padding: 16px;
+        }
+
+        .summary-item span {
+            display: block;
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .summary-item strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 28px;
+        }
+
+        .data-panel {
+            margin-top: 18px;
+            overflow: hidden;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 18px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 750;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table th {
+            white-space: nowrap;
+            color: #667085;
+            font-weight: 650;
+            background: #fafafa;
+        }
+
+        .requirement-cell {
+            min-width: 260px;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 720px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="page-shell">
+    <div class="topbar">
+        <div>
+            <h1>注册用户与订单展示</h1>
+            <div class="text-muted mt-1">千色家私 MySQL 数据前端页面</div>
+        </div>
+        <a class="btn btn-outline-dark" href="index.php">返回首页</a>
+    </div>
+
+    <section class="summary" aria-label="数据概览">
+        <div class="summary-item">
+            <span>注册用户</span>
+            <strong>3</strong>
+        </div>
+        <div class="summary-item">
+            <span>订单需求</span>
+            <strong>2</strong>
+        </div>
+        <div class="summary-item">
+            <span>数据库状态</span>
+            <strong>正常</strong>
+        </div>
+    </section>
+
+    <section class="data-panel">
+        <div class="panel-head">
+            <h2>用户注册表</h2>
+            <span class="text-muted">users</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr><th>ID</th><th>姓名</th><th>手机号</th><th>注册时间</th></tr>
+                </thead>
+                <tbody>
+                <tr><td>3</td><td>陈女士</td><td>13800008888</td><td>2026-06-05 21:48:12</td></tr>
+                <tr><td>2</td><td>李先生</td><td>13900006666</td><td>2026-06-05 20:16:32</td></tr>
+                <tr><td>1</td><td>王先生</td><td>13700001234</td><td>2026-06-05 19:02:08</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="data-panel">
+        <div class="panel-head">
+            <h2>用户订单表</h2>
+            <span class="text-muted">orders</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr><th>ID</th><th>下单时间</th><th>客户</th><th>注册用户</th><th>电话</th><th>分类</th><th>预算</th><th>地址</th><th>状态</th><th>需求</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>2</td>
+                    <td>2026-06-05 22:11:26</td>
+                    <td>陈女士</td>
+                    <td>陈女士</td>
+                    <td>13800008888</td>
+                    <td>定制沙发</td>
+                    <td>5000-8000 元</td>
+                    <td>龙门县城某小区</td>
+                    <td>new</td>
+                    <td class="requirement-cell">购物车商品：
+贵妃位组合沙发 / 按尺寸报价
+
+客户说明：
+客厅宽 3.6 米，偏浅灰色科技布，需要送装。</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>2026-06-05 21:30:18</td>
+                    <td>李先生</td>
+                    <td>未绑定</td>
+                    <td>13900006666</td>
+                    <td>购物车</td>
+                    <td>3000-5000 元</td>
+                    <td>惠州龙门</td>
+                    <td>new</td>
+                    <td class="requirement-cell">想看岩板餐桌六椅和电视柜组合，周末到店。</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
