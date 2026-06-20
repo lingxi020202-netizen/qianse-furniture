@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>购物车预览 - 千色家私</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white fixed-top border-bottom">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="preview.html">千色家私定制沙发馆</a>
+        <div class="ms-auto d-flex gap-3 align-items-center">
+            <a class="nav-link" href="preview.html#products">继续选购</a>
+            <span class="cart-link">购物车 <span class="cart-count">0</span></span>
+        </div>
+    </div>
+</nav>
+
+<main class="cart-page">
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <p class="eyebrow dark">购物车</p>
+                <h1>勾选商品后提交需求</h1>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="cart-panel">
+                        <div class="cart-toolbar">
+                            <label><input type="checkbox" id="selectAllCart" checked> 全选</label>
+                            <button class="btn btn-outline-dark btn-sm" type="button" id="clearCart">清空购物车</button>
+                        </div>
+                        <div id="cartItems" class="cart-list"></div>
+                        <p class="muted empty-cart" id="emptyCart">购物车暂无商品，请先回到首页添加。</p>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <form class="app-form" id="cartOrderForm" data-preview="true">
+                        <input type="hidden" id="selectedItems">
+                        <h2>客户信息</h2>
+                        <label>客户姓名<input class="form-control" required></label>
+                        <label>联系电话<input class="form-control" required></label>
+                        <label>预算范围<input class="form-control" placeholder="例如 3000-8000 元"></label>
+                        <label>送装地址<input class="form-control" placeholder="小区、楼层、电梯情况"></label>
+                        <label>需求说明<textarea class="form-control" rows="5" required placeholder="例如：沙发需要 L 型，客厅宽 3.6 米，偏灰色科技布。"></textarea></label>
+                        <button class="btn btn-dark btn-lg" type="submit">提交选中商品需求</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer"><div class="container">© 2026 千色家私. All rights reserved.</div></footer>
+<script src="assets/js/cart-page.js"></script>
+</body>
+</html>

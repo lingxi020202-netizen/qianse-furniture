@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_name'] ?? '') === 'ca
         $errors[] = '请填写正确的联系电话。';
     }
     if ($selectedItems === '') {
-        $errors[] = '请至少勾选一个购物车商品。';
+        $errors[] = '请至少勾选一个清单商品。';
     }
     if ($requirements === '') {
         $errors[] = '请填写尺寸、风格、送装或定制说明。';
@@ -43,9 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_name'] ?? '') === 'ca
             'category' => 'cart',
             'budget' => $budget,
             'address' => $address,
-            'requirements' => "购物车商品：\n" . $selectedItems . "\n\n客户说明：\n" . $requirements,
+            'requirements' => "清单商品：\n" . $selectedItems . "\n\n客户说明：\n" . $requirements,
         ]);
-        $message = '购物车需求已保存，门店会根据您勾选的商品和联系电话跟进。';
+        $message = '清单需求已保存，门店会根据您勾选的商品和联系电话跟进。';
     }
 }
 ?>
@@ -54,17 +54,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_name'] ?? '') === 'ca
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>购物车 - <?= h($site['name']) ?></title>
+    <title>购物清单 - <?= h($site['name']) ?></title>
     <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg bg-white fixed-top border-bottom">
+<nav class="navbar navbar-expand-lg fixed-top site-nav">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="index.php"><?= h($site['brand']) ?></a>
+        <a class="navbar-brand" href="index.php">
+            <span class="brand-mark">QS</span>
+            <span><?= h($site['brand']) ?></span>
+        </a>
         <div class="ms-auto d-flex gap-3 align-items-center">
             <a class="nav-link" href="index.php#products">继续选购</a>
-            <span class="cart-link">购物车 <span class="cart-count">0</span></span>
+            <span class="cart-link">清单 <span class="cart-count">0</span></span>
         </div>
     </div>
 </nav>
@@ -73,8 +76,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_name'] ?? '') === 'ca
     <section class="section">
         <div class="container">
             <div class="section-head">
-                <p class="eyebrow dark">购物车</p>
+                <p class="eyebrow dark">购物清单</p>
                 <h1>勾选商品后提交需求</h1>
+                <p class="muted">把喜欢的款式统一提交给门店，方便后续按尺寸、预算和送装地址跟进。</p>
             </div>
             <?php if ($message): ?><div class="alert alert-success"><?= h($message) ?></div><?php endif; ?>
             <?php if ($errors): ?><div class="alert alert-danger"><?= h(implode(' ', $errors)) ?></div><?php endif; ?>
@@ -83,10 +87,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_name'] ?? '') === 'ca
                     <div class="cart-panel">
                         <div class="cart-toolbar">
                             <label><input type="checkbox" id="selectAllCart" checked> 全选</label>
-                            <button class="btn btn-outline-dark btn-sm" type="button" id="clearCart">清空购物车</button>
+                            <button class="btn btn-outline-dark btn-sm" type="button" id="clearCart">清空清单</button>
                         </div>
                         <div id="cartItems" class="cart-list"></div>
-                        <p class="muted empty-cart" id="emptyCart">购物车暂无商品，请先回到首页添加。</p>
+                        <p class="muted empty-cart" id="emptyCart">清单暂无商品，请先回到首页添加。</p>
                     </div>
                 </div>
                 <div class="col-lg-5">
@@ -109,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_name'] ?? '') === 'ca
 
 <footer class="footer">
     <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
-        <span>© <?= date('Y') ?> <?= h($site['name']) ?>. All rights reserved.</span>
+        <span>&copy; <?= date('Y') ?> <?= h($site['name']) ?>. All rights reserved.</span>
         <span><?= h($site['address']) ?></span>
     </div>
 </footer>

@@ -92,7 +92,7 @@
         updateSelectedItems();
         if (!selectedInput.value) {
             event.preventDefault();
-            alert('请至少勾选一个购物车商品。');
+            alert('请至少勾选一个清单商品。');
             return;
         }
         if (form.dataset.preview === 'true') {

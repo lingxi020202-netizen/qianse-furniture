@@ -62,10 +62,10 @@
                 price: button.dataset.price,
                 image: button.dataset.image
             });
-            button.textContent = added ? '已加入' : '已在购物车';
+            button.textContent = added ? '已加入' : '已在清单';
             button.classList.add('added');
             window.setTimeout(function () {
-                button.textContent = '加入购物车';
+                button.textContent = '加入清单';
                 button.classList.remove('added');
             }, 1200);
         });
